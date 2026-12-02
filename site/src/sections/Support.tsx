@@ -1,39 +1,6 @@
-import NumberFlow from "@number-flow/react";
-import { useInView } from "motion/react";
-import { useRef } from "react";
 import { BookOpen, Bug, Mail } from "lucide-react";
 import { CopyButton } from "../components/Copy";
 import { release } from "../lib/release";
-import { useStats, type Stats } from "../lib/stats";
-
-const counters: { key: keyof Stats; label: string }[] = [
-  { key: "downloads", label: "Downloads" },
-  { key: "requests", label: "Support requests" },
-  { key: "resolved", label: "Resolved" },
-  { key: "stars", label: "GitHub stars" },
-];
-
-/** Live counters from GitHub. They count up from zero the first time they scroll into view. */
-export function StatsStrip() {
-  const ref = useRef<HTMLDListElement>(null);
-  const seen = useInView(ref, { once: true, margin: "-60px" });
-  const stats = useStats();
-
-  return (
-    <section aria-label="WakeKeeper in numbers" className="border-b border-slate-200 bg-white">
-      <dl ref={ref} className="mx-auto grid max-w-6xl grid-cols-2 gap-px bg-slate-200 sm:grid-cols-4">
-        {counters.map((c) => (
-          <div key={c.key} className="flex flex-col gap-1 bg-white px-4 py-7 sm:px-6">
-            <dt className="text-sm text-slate-500">{c.label}</dt>
-            <dd className="text-3xl font-semibold tabular-nums">
-              {stats ? <NumberFlow value={seen ? stats[c.key] : 0} /> : <span className="text-slate-300">—</span>}
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </section>
-  );
-}
 
 const mailto = `mailto:${release.supportEmail}?subject=${encodeURIComponent(`WakeKeeper ${release.version} support`)}&body=${encodeURIComponent(
   "What happened:\n\nWhat I expected:\n\nWindows version (Settings › System › About):\n\n",

@@ -8,7 +8,7 @@ import { Features } from "./sections/Features";
 import { Guide } from "./sections/Guide";
 import { Hero, Nav } from "./sections/Hero";
 import { LidClosed } from "./sections/LidClosed";
-import { StatsStrip, Support } from "./sections/Support";
+import { Support } from "./sections/Support";
 import { TestPlan } from "./sections/TestPlan";
 import { Triggers } from "./sections/Triggers";
 import { UseCases } from "./sections/UseCases";
@@ -20,7 +20,6 @@ export default function App() {
       <Nav />
       <main>
         <Hero />
-        <StatsStrip />
         <UseCases />
         <LidClosed />
         <Features />
